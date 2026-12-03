@@ -1,35 +1,22 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Task3 {
     public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
-        int n = in.nextInt();
-        int m = in.nextInt();
-
-        int[] first = new int[n];
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        ArrayList<Integer> list1 = new ArrayList<>();
+        ArrayList<Integer> list2 = new ArrayList<>();
         for (int i = 0; i < n; i++) {
-            first[i] = in.nextInt();
-        }
-
-        int[] second = new int[m];
-        for (int i = 0; i < m; i++) {
-            second[i] = in.nextInt();
-        }
-
-        int[] combined = new int[n + m];
-        for (int i = 0; i < n; i++) {
-            combined[i] = first[i];
+            list1.add(sc.nextInt());
         }
         for (int i = 0; i < m; i++) {
-            combined[n + i] = second[i];
+            list2.add(sc.nextInt());
         }
-
-        for (int i = 0; i < combined.length; i++) {
-            System.out.print(combined[i]);
-            if (i < combined.length - 1) {
-                System.out.print(" ");
-            }
+        list1.addAll(list2);
+        for (int i = 0; i < list1.size(); i++) {
+            System.out.print(list1.get(i) + " ");
         }
-        System.out.println();
     }
 }
